@@ -1,0 +1,287 @@
+/* =========================================================
+   Twin Cities Animal Rescue - styles.css
+   Touchstone 3: Visual Design and Responsive Layout
+   Mobile-first: base styles are for small screens,
+   the media query at the bottom adjusts for larger screens.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap");
+
+/* ---------- Color palette (4 colors) ---------- */
+:root {
+  --teal: #1F5F5B;      /* trust: header, footer, headings */
+  --orange: #E07A2E;    /* hope/action: buttons, highlights */
+  --cream: #FAF7F2;     /* page background */
+  --charcoal: #2B2B2B;  /* body text */
+
+  --heading-font: "Montserrat", Arial, sans-serif;
+  --body-font: "Open Sans", Arial, sans-serif;
+  --space: 1rem;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+img,
+video,
+picture {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- Typography / hierarchy ---------- */
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font);
+  color: var(--teal);
+  line-height: 1.25;
+  margin: 0 0 calc(var(--space) * 0.75);
+}
+
+h1 { font-size: 1.9rem; font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+
+p {
+  margin: 0 0 var(--space);
+}
+
+a {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+/* ---------- Header and navigation ---------- */
+header {
+  background-color: var(--teal);
+  color: var(--cream);
+  padding: var(--space);
+  display: flex;
+  flex-direction: column;   /* stacked on phones */
+  align-items: center;
+  gap: calc(var(--space) * 0.5);
+  text-align: center;
+}
+
+header h1,
+header a {
+  color: var(--cream);
+}
+
+header img {
+  max-width: 90px;
+  border-radius: 8px;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;   /* one link per row on phones */
+  gap: calc(var(--space) * 0.25);
+  width: 100%;
+}
+
+nav a {
+  display: block;
+  padding: 0.6rem 1rem;     /* large tap targets */
+  color: var(--cream);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+nav a[aria-current="page"] {
+  border-bottom: 3px solid var(--orange);
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: var(--orange);
+  color: var(--charcoal);
+}
+
+/* ---------- Main content and sections ---------- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space);
+}
+
+section {
+  background-color: #FFFFFF;
+  border-top: 4px solid var(--orange);
+  border-radius: 8px;
+  padding: calc(var(--space) * 1.5) var(--space);
+  margin-bottom: calc(var(--space) * 1.5);
+}
+
+/* Impact statistics / "How You Can Help" / volunteer roles:
+   wrap items in <div class="cards"> with each item in <article> */
+.cards {
+  display: flex;
+  flex-direction: column;   /* stacked on phones */
+  gap: var(--space);
+}
+
+.cards article {
+  flex: 1;
+  background-color: var(--cream);
+  border-left: 4px solid var(--teal);
+  border-radius: 6px;
+  padding: var(--space);
+}
+
+/* Keep content photos a comfortable size on wide screens */
+section > img,
+figure img {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 8px;
+  margin-bottom: var(--space);
+}
+
+picture img {
+  border-radius: 8px;
+  margin-bottom: var(--space);
+}
+
+/* ---------- Figure (pet spotlight) ---------- */
+figure {
+  margin: 0 0 var(--space);
+}
+
+figcaption {
+  font-style: italic;
+  font-size: 0.95rem;
+  padding-top: 0.5rem;
+  color: var(--charcoal);
+}
+
+/* ---------- Buttons / calls to action ---------- */
+.button,
+button,
+input[type="submit"] {
+  display: inline-block;
+  background-color: var(--orange);
+  color: var(--charcoal);   /* 4.7:1 contrast; white was only 3:1 */
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover,
+button:hover,
+input[type="submit"]:hover {
+  background-color: var(--teal);
+  color: var(--cream);
+}
+
+/* ---------- Forms ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 0.75);
+}
+
+fieldset {
+  border: 1px solid var(--teal);
+  border-radius: 6px;
+  padding: var(--space);
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem;
+  font-family: var(--body-font);
+  font-size: 1rem;
+  color: var(--charcoal);
+  background-color: #FFFFFF;
+  border: 1px solid var(--charcoal);
+  border-radius: 4px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--orange);
+  outline-offset: 1px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: var(--teal);
+  color: var(--cream);
+  text-align: center;
+  padding: var(--space);
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: var(--cream);
+}
+
+/* =========================================================
+   Larger screens (tablets and desktops)
+   ========================================================= */
+@media (min-width: 768px) {
+  header {
+    flex-direction: row;          /* logo left, nav right */
+    justify-content: space-between;
+    text-align: left;
+    padding: var(--space) calc(var(--space) * 2);
+  }
+
+  nav ul {
+    flex-direction: row;          /* horizontal nav bar */
+    width: auto;
+  }
+
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.8rem; }
+
+  main {
+    padding: calc(var(--space) * 2);
+  }
+
+  section {
+    padding: calc(var(--space) * 2);
+  }
+
+  .cards {
+    flex-direction: row;          /* side-by-side cards */
+    flex-wrap: wrap;
+  }
+
+  .cards article {
+    flex: 1 1 30%;
+  }
+
+  form {
+    max-width: 650px;             /* keeps form lines readable */
+  }
+}

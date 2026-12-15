@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Twin Cities Animal Rescue or submit a volunteer or foster interest form.">
+  <title>Contact | Twin Cities Animal Rescue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a href="index.html">
+      <img src="media/rescue-logo.png" alt="Twin Cities Animal Rescue logo" width="120" height="111">
+    </a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Get Involved</h1>
+
+    <section>
+      <h2>Volunteer or Foster Interest Form</h2>
+      <p>Fill out this form and our coordinator will contact you within three business days. Fields marked with * are required.</p>
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Your Information</legend>
+          <p>
+            <label for="name">Full name *</label>
+            <input type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="60">
+          </p>
+          <p>
+            <label for="email">Email address *</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your Interest</legend>
+          <p>
+            <label for="interest">I am interested in *</label>
+            <select id="interest" name="interest" required>
+              <option value="">Choose one</option>
+              <option value="volunteer">Volunteering</option>
+              <option value="foster">Fostering a pet</option>
+              <option value="adoption">Adoption information</option>
+            </select>
+          </p>
+          <fieldset>
+            <legend>Availability (choose all that apply)</legend>
+            <input type="checkbox" id="weekdays" name="availability" value="weekdays">
+            <label for="weekdays">Weekdays</label>
+            <input type="checkbox" id="evenings" name="availability" value="evenings">
+            <label for="evenings">Evenings</label>
+            <input type="checkbox" id="weekends" name="availability" value="weekends">
+            <label for="weekends">Weekends</label>
+          </fieldset>
+          <fieldset>
+            <legend>Experience with pets *</legend>
+            <input type="radio" id="exp-none" name="experience" value="none" required>
+            <label for="exp-none">None yet</label>
+            <input type="radio" id="exp-some" name="experience" value="some">
+            <label for="exp-some">Some (I have owned pets)</label>
+            <input type="radio" id="exp-lots" name="experience" value="experienced">
+            <label for="exp-lots">Experienced (fostering or animal care work)</label>
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend>Message</legend>
+          <p>
+            <label for="message">Short message</label>
+            <textarea id="message" name="message" rows="5" maxlength="500" placeholder="Tell us a little about yourself or any questions you have"></textarea>
+          </p>
+        </fieldset>
+
+        <p><button type="submit">Send My Interest Form</button></p>
+      </form>
+    </section>
+
+    <section>
+      <h2>Service Area</h2>
+      <p>We serve Minneapolis, St. Paul, and nearby suburbs including Bloomington, Edina, Roseville, and Maplewood. Foster families must live within 30 miles of downtown Minneapolis.</p>
+    </section>
+
+    <section>
+      <h2>Office Hours</h2>
+      <ul>
+        <li>Monday to Friday: 10:00 a.m. to 6:00 p.m.</li>
+        <li>Saturday: 10:00 a.m. to 4:00 p.m. (adoption events)</li>
+        <li>Sunday: Closed</li>
+      </ul>
+      <p>Mailing address: 1450 Lake Street, Minneapolis, MN 55407</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Twin Cities Animal Rescue &middot; A community nonprofit serving Minneapolis, St. Paul, and surrounding suburbs</p>
+    <p>Phone: (612) 555-0148 &middot; Email: <a href="mailto:hello@twincitiesrescue.org">hello@twincitiesrescue.org</a></p>
+  </footer>
+</body>
+</html>

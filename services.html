@@ -6,6 +6,7 @@
   <meta name="description" content="Learn about adoption, fostering, and volunteer opportunities at Twin Cities Animal Rescue.">
   <title>Services | Twin Cities Animal Rescue</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header>
@@ -24,6 +25,29 @@
 
   <main>
     <h1>Adopt, Foster, and Volunteer</h1>
+
+    <section id="help-finder">
+      <h2>Find Your Way to Help</h2>
+      <p>Choose a category to see matching opportunities, then save the ones you like. Your saved interests are remembered on this device and added to the contact form for you.</p>
+      <div class="filter-buttons" role="group" aria-label="Filter ways to help">
+        <button type="button" class="filter-button" data-filter="all">All</button>
+        <button type="button" class="filter-button" data-filter="volunteer">Volunteer</button>
+        <button type="button" class="filter-button" data-filter="foster">Foster</button>
+        <button type="button" class="filter-button" data-filter="adopt">Adopt</button>
+      </div>
+      <p id="filter-status" class="filter-status" aria-live="polite"></p>
+      <div id="help-list" class="cards">
+        <noscript><p>Turn on JavaScript to filter and save ways to help, or see the full lists below.</p></noscript>
+      </div>
+      <aside class="saved-panel" aria-labelledby="saved-heading">
+        <h3 id="saved-heading">My Saved Interests (<span id="saved-count">0</span>)</h3>
+        <ul id="saved-list" aria-live="polite"></ul>
+        <p>
+          <a href="contact.html" class="button">Send My Interests</a>
+          <button type="button" id="clear-interests" class="text-button" hidden>Clear all</button>
+        </p>
+      </aside>
+    </section>
 
     <section>
       <h2>Adoption Process</h2>

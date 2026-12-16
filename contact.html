@@ -6,6 +6,7 @@
   <meta name="description" content="Contact Twin Cities Animal Rescue or submit a volunteer or foster interest form.">
   <title>Contact | Twin Cities Animal Rescue</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header>
@@ -28,16 +29,19 @@
     <section>
       <h2>Volunteer or Foster Interest Form</h2>
       <p>Fill out this form and our coordinator will contact you within three business days. Fields marked with * are required.</p>
-      <form action="#" method="post">
+      <p id="saved-summary" class="saved-summary" hidden></p>
+      <form id="interest-form" action="#" method="post">
         <fieldset>
           <legend>Your Information</legend>
           <p>
             <label for="name">Full name *</label>
-            <input type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="60">
+            <input type="text" id="name" aria-describedby="name-error" name="name" autocomplete="name" required minlength="2" maxlength="60">
+            <span class="error-message" id="name-error" aria-live="polite"></span>
           </p>
           <p>
             <label for="email">Email address *</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
+            <input type="email" id="email" aria-describedby="email-error" name="email" autocomplete="email" required>
+            <span class="error-message" id="email-error" aria-live="polite"></span>
           </p>
         </fieldset>
 
@@ -45,12 +49,13 @@
           <legend>Your Interest</legend>
           <p>
             <label for="interest">I am interested in *</label>
-            <select id="interest" name="interest" required>
+            <select id="interest" aria-describedby="interest-error" name="interest" required>
               <option value="">Choose one</option>
               <option value="volunteer">Volunteering</option>
               <option value="foster">Fostering a pet</option>
               <option value="adoption">Adoption information</option>
             </select>
+            <span class="error-message" id="interest-error" aria-live="polite"></span>
           </p>
           <fieldset>
             <legend>Availability (choose all that apply)</legend>
@@ -69,6 +74,7 @@
             <label for="exp-some">Some (I have owned pets)</label>
             <input type="radio" id="exp-lots" name="experience" value="experienced">
             <label for="exp-lots">Experienced (fostering or animal care work)</label>
+            <span class="error-message" id="experience-error" aria-live="polite"></span>
           </fieldset>
         </fieldset>
 
@@ -76,11 +82,14 @@
           <legend>Message</legend>
           <p>
             <label for="message">Short message</label>
-            <textarea id="message" name="message" rows="5" maxlength="500" placeholder="Tell us a little about yourself or any questions you have"></textarea>
+            <textarea id="message" aria-describedby="message-count message-error" name="message" rows="5" maxlength="500" placeholder="Tell us a little about yourself or any questions you have"></textarea>
+            <span id="message-count" class="char-count" aria-live="polite">0 / 500 characters</span>
+            <span class="error-message" id="message-error" aria-live="polite"></span>
           </p>
         </fieldset>
 
         <p><button type="submit">Send My Interest Form</button></p>
+        <p id="form-success" class="form-success" tabindex="-1" role="status" hidden></p>
       </form>
     </section>
 
